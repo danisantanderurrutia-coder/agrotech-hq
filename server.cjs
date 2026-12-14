@@ -39,9 +39,10 @@ const MIME_TYPES = {
 
 const SERVICES = [
   { id: 'web', name: 'AgroTech Web Comercial', port: 7771, url: 'http://localhost:7771' },
-  { id: 'rewild', name: 'Rewild Suite (Python/IoT)', port: 7772, url: 'http://localhost:7772' },
-  { id: 'agritwin_predial', name: 'AgriTwin 1 Predial (3D)', port: 7773, url: 'http://localhost:7773' },
-  { id: 'agritwin_regional', name: 'AgroTwin 2 Territorial (GIS)', port: 7774, url: 'http://localhost:7774' }
+  { id: 'agritwin_core', name: 'xGemeloDigital (:7777)', port: 7777, url: 'http://localhost:7777' },
+  { id: 'quinto_elemento', name: '5°E Quinto Elemento (:7778)', port: 7778, url: 'http://localhost:7778' },
+  { id: 'rewild', name: 'Rewild · Suelo & Biodiversidad (:7779)', port: 7779, url: 'http://localhost:7779' },
+  { id: 'comunidad', name: 'Comunidad & Vecinos (:7780)', port: 7780, url: 'http://localhost:7780' }
 ];
 
 // Helper para parsear cuerpo de peticiones POST

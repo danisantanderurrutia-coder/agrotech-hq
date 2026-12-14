@@ -134,6 +134,50 @@
       box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.09), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
     }
 
+    /* Animación 5°E: ciclo de iconos candidatos mientras se define el logo oficial */
+    .morph-5e-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #07151c;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 6px 16px -4px rgba(8, 145, 178, 0.35);
+      flex-shrink: 0;
+    }
+    .morph-5e-frame {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .morph-5e-frame.is-active {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .morph-5e-frame.is-hidden {
+      opacity: 0;
+      transform: scale(0.75) rotate(-6deg);
+      pointer-events: none;
+    }
+    .morph-5e-ping {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      border: 1.5px solid #0f172a;
+      animation: pulse5eDot 1.6s infinite;
+    }
+    @keyframes pulse5eDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
+    }
+
     /* Jerarquía Cromática por Módulo y Dictámenes */
     #tab_fondos > .swiss-card:first-child { border-top: 4px solid var(--accent-fondos); }
     #tab_gobernanza > .swiss-card:first-child { border-top: 4px solid var(--accent-gob); }
@@ -1576,6 +1620,30 @@
         </div>
       </div>
 
+      <!-- ACTIVO IP 5°E: VALIDACIÓN Q1 & SANDBOX PÚBLICO -->
+      <div class="p-4 sm:p-5 rounded-2xl swiss-card border-cyan-500/30 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div data-5e-morph data-size="md" data-theme="dark"></div>
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-[10px] font-bold">IP PRIVADA · :7778</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">5°E Quinto Elemento — Activo Científico de Cuenca (122.070 ha)</h3>
+            </div>
+            <p class="text-[11px] font-mono text-slate-300">
+              Longaví (DGA Quiriquina): NSE 0.9986 · KGE 0.983 | Bullileo (CONAF): IoU 0.7427 | Helada Longaví: RMSE 0.197 °C | 3 Papers IMRAD + Test Klemeš.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0 font-mono text-xs">
+          <a href="https://danisantanderurrutia-coder.github.io/5E-Test/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-colors">
+            Abrir 5E-Test ↗
+          </a>
+          <a href="https://github.com/danisantanderurrutia-coder/quinto-elemento" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold transition-colors">
+            Repo Privado ↗
+          </a>
+        </div>
+      </div>
+
       <!-- DESPLEGABLES DE ASESORES DEL COMITÉ III -->
       <div class="space-y-3">
         <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1">
@@ -1821,16 +1889,25 @@
               </p>
             </div>
 
-            <!-- 2. xVisorSatelital -->
-            <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-200 space-y-2">
-              <div class="flex items-center justify-between font-mono text-[10px]">
-                <span class="px-2 py-0.5 rounded bg-sky-800 text-white font-bold">MODO AVATAR • 4 ELEMENTOS</span>
-                <span class="text-sky-800 font-bold">MIGRACIÓN 8.2b</span>
+            <!-- 2. 5°E · Quinto Elemento (ex-xVisorSatelital) -->
+            <div class="p-4 rounded-xl bg-sky-50/70 border-2 border-cyan-400/70 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-mono text-[10px]">
+                  <span class="px-2 py-0.5 rounded bg-slate-900 text-cyan-300 font-bold">5°E • 4 ELEMENTOS</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold">LOGO EN DEFINICIÓN</span>
+                </div>
+                <div data-5e-morph data-size="sm" data-theme="light"></div>
+                <h4 class="text-sm font-extrabold text-slate-900">2. 5°E · Quinto Elemento <span class="text-[11px] font-mono text-slate-500">(ex-xVisorSatelital · :7778)</span></h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Inteligencia territorial multiamenaza en <strong>4 Elementos</strong>: <strong>Agua</strong> (caudales, crecidas), <strong>Fuego</strong> (Piro-Vórtice WUI), <strong>Aire</strong> (Puelche, heladas katabáticas) y <strong>Tierra</strong> (suelos MONICA/DestinE + deslizamientos) integrados en el <strong>5° Elemento</strong> computacional y gobernanza Ostrom.
+                </p>
               </div>
-              <h4 class="text-sm font-extrabold text-slate-900">2. xVisorSatelital</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Inteligencia territorial multiamenaza en <strong>4 Elementos</strong>: <strong>Agua</strong> (precipitaciones, caudales, inundación), <strong>Fuego</strong> (peligro de incendios WUI), <strong>Aire</strong> (viento, Puelche, heladas, tornados) y <strong>Tierra</strong> (deslindes y suelo profundo con <strong>MONICA, DestinE, modelos subrogados e índices satelitales</strong>).
-              </p>
+              <div class="pt-2 border-t border-cyan-200 flex items-center justify-between font-mono text-[10px]">
+                <span class="text-slate-600">Cascarón público seguro</span>
+                <a href="https://danisantanderurrutia-coder.github.io/5E-Test/" target="_blank" rel="noopener noreferrer" class="text-sky-800 hover:text-sky-950 font-bold underline">
+                  Abrir 5E-Test ↗
+                </a>
+              </div>
             </div>
 
             <!-- 3. xGemeloDigital (xAgriTwin) -->
@@ -2542,11 +2619,11 @@
             Radar de Infraestructura & Salud en Tiempo Real
           </h2>
           <p class="text-xs text-slate-500 font-mono mt-0.5">
-            Ping automático a cada servicio del ecosistema (:7770 HQ • :7777 AgriTwin • :7771..:7774). Detección en 1.5s.
+            Ping automático a cada servicio del ecosistema (:7770 HQ • :7777 xGemeloDigital • :7778 5°E Quinto Elemento • :7779 Rewild • :7780 Comunidad). Detección en 1.5s.
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <span id="kpiServicesCount" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">0 / 4 Online</span>
+          <span id="kpiServicesCount" class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200">0 / 5 Online</span>
           <button onclick="checkHealth()" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-mono text-xs font-medium flex items-center gap-1.5 transition-colors">
             <span>Refrescar</span>
           </button>
@@ -2560,40 +2637,54 @@
 
       <!-- Consola de Accesos Directos Seguros -->
       <div class="p-5 rounded-xl bg-white border border-slate-200 space-y-3">
-        <h3 class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
-          Puertas de Enlace de la Suite (One-Click Launch)
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
-          <a href="http://localhost:7771" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white border border-slate-200/80 border border-slate-200 hover:border-emerald-500/30 block transition-all group">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+            Puertas de Enlace de la Suite (One-Click Launch)
+          </h3>
+          <span class="text-[10px] font-mono text-slate-500">Contratos :7777 ↔ :7778 auditables vía <code>python3 scripts/audit_contracts_5e_7777_7778.py</code></span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono text-xs">
+          <a href="http://localhost:7771" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white hover:border-emerald-500/40 block transition-all group">
             <div class="flex items-center justify-between mb-1.5">
               <strong class="text-slate-900 group-hover:text-emerald-700 transition-colors">AgroTech Web</strong>
               <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-bold">:7771</span>
             </div>
-            <p class="text-[11px] text-slate-500 font-sans">Frontend público de ventas, tienda y membresías.</p>
+            <p class="text-[11px] text-slate-500 font-sans">Frontend público de productos, Bóveda y 5°E Showcase.</p>
           </a>
 
-          <a href="http://localhost:7772" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white border border-slate-200/80 border border-slate-200 hover:border-cyan-500/30 block transition-all group">
+          <a href="http://localhost:7777" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white hover:border-amber-500/40 block transition-all group">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-slate-900 group-hover:text-sky-700 transition-colors">Rewild Suite</strong>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/10 text-sky-700 border border-cyan-500/20 font-bold">:7772</span>
+              <strong class="text-slate-900 group-hover:text-amber-700 transition-colors">xGemeloDigital 3D</strong>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 border border-amber-500/20 font-bold">:7777</span>
             </div>
-            <p class="text-[11px] text-slate-500 font-sans">Backend Python, telemetría IoT y Sentinel-2.</p>
+            <p class="text-[11px] text-slate-500 font-sans">Selector Maestro + Fundo Meniel 3D (24.8 ha) + Subsuelo.</p>
           </a>
 
-          <a href="http://localhost:7773" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white border border-slate-200/80 border border-slate-200 hover:border-amber-500/30 block transition-all group">
+          <a href="http://localhost:7778" target="_blank" class="p-3.5 rounded-xl bg-cyan-50/40 border border-cyan-300/70 hover:bg-white hover:border-cyan-500 block transition-all group">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-slate-900 group-hover:text-amber-700 transition-colors">AgriTwin 1 Predial</strong>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 border border-amber-500/20 font-bold">:7773</span>
+              <div class="flex items-center gap-1.5">
+                <div data-5e-morph data-size="xs" data-theme="light"></div>
+                <strong class="text-slate-900 group-hover:text-cyan-700 transition-colors">5°E Quinto Elemento</strong>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-800 border border-cyan-500/30 font-bold">:7778</span>
             </div>
-            <p class="text-[11px] text-slate-500 font-sans">Gemelo 3D predial, Taller AoE II y Vista Vecinal Catan.</p>
+            <p class="text-[11px] text-slate-600 font-sans">Visor satelital autónomo de cuenca (122.070 ha · IP privada).</p>
           </a>
 
-          <a href="http://localhost:7774" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white border border-slate-200/80 border border-slate-200 hover:border-blue-500/30 block transition-all group">
+          <a href="https://danisantanderurrutia-coder.github.io/5E-Test/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 block transition-all group text-white">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-slate-900 group-hover:text-blue-400 transition-colors">AgroTwin 2 Territorial</strong>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">:7774</span>
+              <strong class="text-cyan-300 group-hover:text-white transition-colors">5E-Test (Demo Web)</strong>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 font-bold">PAGES</span>
             </div>
-            <p class="text-[11px] text-slate-500 font-sans">GIS Corporativo ESRI, FWI incendios y Dossier Directorio.</p>
+            <p class="text-[11px] text-slate-300 font-sans">Cascarón público GitHub Pages (seguro para clientes/demos).</p>
+          </a>
+
+          <a href="http://localhost:7779" target="_blank" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:bg-white hover:border-emerald-500/40 block transition-all group">
+            <div class="flex items-center justify-between mb-1.5">
+              <strong class="text-slate-900 group-hover:text-emerald-700 transition-colors">Rewild & Comunidad</strong>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-700 border border-purple-500/20 font-bold">:7779–80</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-sans">App GoWild calicatas (:7779) y Mesa Vecinal (:7780).</p>
           </a>
         </div>
       </div>
@@ -3209,22 +3300,22 @@ flowchart TD
 
     HQ[" AgroTech HQ (:7770)<br/>• Gobernanza SpA & Cooperativa<br/>• Obsidian Vault Integrado<br/>• Orquestador de Agentes"]:::hq
 
-    WEB[" AgroTech Web (:7771)<br/>• Marketplace B2B & Tienda LoRaWAN<br/>• Captación de Clientes & Membresías"]:::web
+    WEB[" AgroTech Web (:7771 / Pages)<br/>• Ficha Producto 5°E + 5E-Test<br/>• Captación B2B/B2G & Membresías"]:::web
 
-    TWIN2[" AgroTwin 2 Territorial (:7774)<br/>• Mapeador Local B2B Institucional<br/>• 10 Predios Roles SII & Derechos DGA<br/>• 5 Pozos APR & Inundación Longaví<br/>• API Boundary Conditions (:7774)"]:::twin2
+    QUINTO[" 5°E Quinto Elemento (:7778)<br/>• Visor Satelital de Cuenca (122.070 ha)<br/>• 4 Elementos: Agua, Fuego, Aire, Tierra<br/>• Demo Segura: 5E-Test (GitHub Pages)<br/>• Repo Privado: quinto-elemento"]:::twin2
 
-    TWIN1[" AgriTwin 1 Predial (:7773)<br/>• Fundo Meniel (24.8 ha) Three.js PBR<br/>• Operativo: Riego, Keyline & PRV<br/>• Ingesta en vivo vía /api/basin-sync"]:::twin1
+    TWIN1[" xGemeloDigital (:7777)<br/>• Fundo Meniel (24.8 ha) Three.js PBR<br/>• Soil Monitor 0–150 cm & Editor 2D<br/>• Contratos ↔ :7778"]:::twin1
 
-    REWILD[" RewildMapper & Backend (:7772)<br/>• Bio-corredores & Restauración<br/>• Pipeline Sentinel-2 L2A & NDVI<br/>• Ingesta LoRaWAN & Webhooks"]:::rewild
+    REWILD[" Rewild (:7779) & Comunidad (:7780)<br/>• App GoWild, Calicatas VESS & NDVI<br/>• Mesa Vecinal & Cortafuegos Comunes"]:::rewild
 
     HQ --> WEB
     HQ --> TWIN1
-    HQ --> TWIN2
+    HQ --> QUINTO
     HQ --> REWILD
 
-    TWIN2 == "Condiciones de Borde (/api/basin-sync)" ==> TWIN1
-    TWIN1 -- "Telemetría Nodos KioT Mesh" --> TWIN2
-    REWILD -- "Capas NDVI & Bio-corredores" --> TWIN2
+    QUINTO == "Condiciones de Borde & Contratos (:7778 ↔ :7777)" ==> TWIN1
+    TWIN1 -- "Telemetría Nodos KioT Mesh" --> QUINTO
+    REWILD -- "Calicatas & Bio-corredores" --> QUINTO
           </pre>
         </div>
       </div>
@@ -3239,52 +3330,55 @@ flowchart TD
             <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-bold">:7771</span>
           </div>
           <p class="text-[11px] text-slate-500 font-sans">
-            Fachada comercial, onboarding de agricultores, venta de kits KioT LoRaWAN y postulaciones colectivas a fondos CNR / CORFO.
+            Fachada comercial, ficha oficial de 5°E Quinto Elemento, enlace a 5E-Test, kits KioT y fondos CNR / CORFO.
           </p>
           <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-500">
-            Tecnología: Vite + React 18 + Tailwind + Lucide
+            Tecnología: Vite + React 19 + Tailwind + Lucide
           </div>
         </div>
 
         <!-- Capa 2 -->
         <div class="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-200 transition-all space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
-            <strong class="text-slate-900 text-sm font-sans">Capa 2: AgriTwin 1 Predial</strong>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 border border-amber-500/20 font-bold">:7773</span>
+            <strong class="text-slate-900 text-sm font-sans">Capa 2: xGemeloDigital (Predial)</strong>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-700 border border-amber-500/20 font-bold">:7777</span>
           </div>
           <p class="text-[11px] text-slate-500 font-sans">
-            Gemelo digital operativo de Fundo Meniel (24.8 ha). Simulación 3D en Three.js con relieve PBR, Taller Agrícola estilo AoE II, Ganadería PRV y acople a telemetría regional por <code>/api/basin-sync</code>.
+            Gemelo digital 3D autónomo del Fundo Meniel (24.8 ha), Estaciones Frontales 0–150 cm, Editor 2D y motores biofísicos compartidos.
           </p>
           <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-500">
-            Tecnología: Three.js r128 + Chart.js + FAO-56 Penman
+            Tecnología: Three.js PBR + Node.js HTTP + IP Privada
           </div>
         </div>
 
         <!-- Capa 3 -->
-        <div class="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-200 transition-all space-y-2 shadow-sm">
+        <div class="p-4 rounded-xl bg-sky-50/40 border border-cyan-300 hover:border-cyan-500 transition-all space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
-            <strong class="text-slate-900 text-sm font-sans">Capa 3: AgroTwin 2 Territorial</strong>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">:7774</span>
+            <div class="flex items-center gap-2">
+              <div data-5e-morph data-size="xs" data-theme="light"></div>
+              <strong class="text-slate-900 text-sm font-sans">Capa 3: 5°E Quinto Elemento</strong>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-800 border border-cyan-500/30 font-bold">:7778</span>
           </div>
-          <p class="text-[11px] text-slate-500 font-sans">
-            Terminal GIS Institucional & B2B (122.000 ha). Mapeador Local & APRs con 10 Roles SII, pozos profundos, cotas de inundación DGA/SENAPRED, FWI y generador de condiciones de borde.
+          <p class="text-[11px] text-slate-600 font-sans">
+            Visor satelital multiamenaza de cuenca (122.070 ha) en 4 Elementos + gobernanza Ostrom. Desacoplado con demo pública <strong>5E-Test</strong> y repo privado de equipo.
           </p>
-          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-500">
-            Tecnología: Leaflet + GeoJSON + WMS Oficiales + API Rest
+          <div class="p-2 rounded-lg bg-white border border-cyan-200 text-[10px] text-slate-600">
+            Tecnología: Leaflet H3 + Canvas 60 FPS + EDPs puras (Logo en definición)
           </div>
         </div>
 
         <!-- Capa 4 -->
         <div class="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-200 transition-all space-y-2 shadow-sm">
           <div class="flex items-center justify-between">
-            <strong class="text-slate-900 text-sm font-sans">Capa 4: Rewild & Backend</strong>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-sky-700 border border-cyan-500/20 font-bold">:7772</span>
+            <strong class="text-slate-900 text-sm font-sans">Capa 4: Rewild & Comunidad</strong>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-sky-700 border border-cyan-500/20 font-bold">:7779–80</span>
           </div>
           <p class="text-[11px] text-slate-500 font-sans">
-            Motor analítico y de bio-corredores: ingesta de telemetría LoRaWAN, procesamiento de imágenes Sentinel-2 L2A y cálculo de integridad ecológica.
+            GoWild PWA + calicatas VESS (:7779) y Mesa de Vecinos / acuerdos comunitarios (:7780), enlazados a 5°E.
           </p>
           <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-slate-500">
-            Tecnología: Python 3 + FastAPI/Flask + GeoPandas
+            Tecnología: PWA Offline + Sentinel-2 L2A + React
           </div>
         </div>
 
@@ -4127,9 +4221,10 @@ flowchart TD
       if (!IS_LOCAL_HQ_BACKEND) {
         const staticNodes = [
           { name: 'AgroTech HQ (GitHub Pages)', port: '443', url: window.location.origin, status: 'static' },
-          { name: 'AgriTwin 2D/3D (Local)', port: '7777', url: 'http://localhost:7777', status: 'local-only' },
-          { name: 'Predial & Cuenca Engines', port: '7773-7774', url: 'http://localhost:7773', status: 'local-only' },
-          { name: 'MRV & Vault Local', port: '7772', url: 'http://localhost:7772', status: 'local-only' }
+          { name: '5E-Test Demo Pública', port: '443', url: 'https://danisantanderurrutia-coder.github.io/5E-Test/', status: 'static' },
+          { name: 'xGemeloDigital (:7777)', port: '7777', url: 'http://localhost:7777', status: 'local-only' },
+          { name: '5°E Quinto Elemento (:7778)', port: '7778', url: 'http://localhost:7778', status: 'local-only' },
+          { name: 'Rewild & Comunidad (:7779–80)', port: '7779-7780', url: 'http://localhost:7779', status: 'local-only' }
         ];
         if (grid) {
           grid.innerHTML = staticNodes.map(s => {
@@ -5030,6 +5125,94 @@ flowchart TD
     checkHealth();
     loadObsidianNotes();
     setInterval(checkHealth, 10000);
+
+    // ==================== MOTOR DE ICONO ANIMADO 5°E (EN DEFINICIÓN) ====================
+    (function init5EMorphLogos() {
+      const CANDIDATES = [
+        {
+          code: '01',
+          label: 'Pentágono 5° Núcleo',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><polygon points="20,4 35,15 29,33 11,33 5,15" stroke="#34D399" stroke-width="2.2" stroke-linejoin="round"/><polygon points="20,10 29,17 25.5,28 14.5,28 11,17" stroke="#06B6D4" stroke-width="1.4" stroke-opacity="0.85" stroke-linejoin="round"/><circle cx="20" cy="20" r="3.4" fill="#A7F3D0"/></svg>'
+        },
+        {
+          code: '03',
+          label: 'Malla H3 + Cuenca',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><polygon points="20,4 33.8,12 33.8,28 20,36 6.2,28 6.2,12" stroke="#38BDF8" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 35V22M20 22L13 15M20 22L27 14M20 17L25 10" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        {
+          code: '07',
+          label: '4 Elementos -> 5°E',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><polygon points="6,11 16,18 11,6" fill="#06B6D4"/><polygon points="29,6 24,18 34,11" fill="#F59E0B"/><polygon points="6,29 16,22 11,34" fill="#94A3B8"/><polygon points="29,34 24,22 34,29" fill="#10B981"/><circle cx="20" cy="20" r="4.2" fill="#FFFFFF"/><circle cx="20" cy="20" r="2.2" fill="#38BDF8"/></svg>'
+        },
+        {
+          code: '09',
+          label: 'Curvas Keyline',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><path d="M5 12C11 9 15 15 21 12C27 9 31 12 35 10" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round"/><path d="M5 19C11 16 15 22 21 19C27 16 31 19 35 17" stroke="#2DD4BF" stroke-width="2.1" stroke-linecap="round"/><path d="M5 26C11 23 15 29 21 26C27 23 31 26 35 24" stroke="#34D399" stroke-width="1.9" stroke-linecap="round"/></svg>'
+        },
+        {
+          code: '10',
+          label: 'Barrido Orbital',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><circle cx="20" cy="20" r="13.5" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="58 26" stroke-linecap="round"/><circle cx="20" cy="20" r="8.5" stroke="#34D399" stroke-width="1.8" stroke-dasharray="36 18" stroke-linecap="round"/><line x1="20" y1="20" x2="31" y2="9" stroke="#34D399" stroke-width="2.1" stroke-linecap="round"/><circle cx="31" cy="9" r="2.2" fill="#FBBF24"/></svg>'
+        },
+        {
+          code: '15',
+          label: 'Capas Gemelo',
+          svg: '<svg viewBox="0 0 40 40" class="w-full h-full" fill="none"><polygon points="20,23 33,28 20,34 7,28" fill="#F59E0B" fill-opacity="0.9"/><polygon points="20,16 33,21 20,27 7,21" fill="#10B981" fill-opacity="0.92"/><polygon points="20,8 33,13.5 20,19.5 7,13.5" fill="#06B6D4" fill-opacity="0.32" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+        }
+      ];
+
+      const hosts = Array.from(document.querySelectorAll('[data-5e-morph]'));
+      if (!hosts.length) return;
+
+      const sizeMap = {
+        xs: { box: 'w-7 h-7 rounded-lg p-1', text: false },
+        sm: { box: 'w-10 h-10 rounded-xl p-1.5', text: true },
+        md: { box: 'w-12 h-12 rounded-2xl p-2', text: true }
+      };
+
+      const renderers = hosts.map((host) => {
+        const sizeKey = host.getAttribute('data-size') || 'sm';
+        const theme = host.getAttribute('data-theme') || 'light';
+        const cfg = sizeMap[sizeKey] || sizeMap.sm;
+        const labelColor = theme === 'dark' ? 'text-cyan-200' : 'text-slate-700';
+        const pillClass = theme === 'dark'
+          ? 'bg-amber-400/15 border-amber-400/35 text-amber-300'
+          : 'bg-amber-50 border-amber-300 text-amber-900';
+
+        host.className = 'inline-flex items-center gap-2.5 select-none';
+        host.innerHTML = `
+          <div class="morph-5e-badge ${cfg.box}" title="5°E · Icono en definición">
+            ${CANDIDATES.map((c, idx) => `<div class="morph-5e-frame p-1 ${idx === 0 ? 'is-active' : 'is-hidden'}" data-idx="${idx}">${c.svg}</div>`).join('')}
+            <span class="morph-5e-ping" aria-label="Logo en definición"></span>
+          </div>
+          ${cfg.text ? `
+            <div class="font-mono text-[10px] leading-tight">
+              <span class="px-1.5 py-0.5 rounded border font-bold uppercase inline-block mb-0.5 ${pillClass}">Logo 5°E en definición</span>
+              <div class="${labelColor}" data-5e-caption>Opción #${CANDIDATES[0].code} · ${CANDIDATES[0].label}</div>
+            </div>
+          ` : ''}
+        `;
+        return {
+          frames: Array.from(host.querySelectorAll('.morph-5e-frame')),
+          caption: host.querySelector('[data-5e-caption]')
+        };
+      });
+
+      let currentIdx = 0;
+      setInterval(() => {
+        currentIdx = (currentIdx + 1) % CANDIDATES.length;
+        const cand = CANDIDATES[currentIdx];
+        renderers.forEach((r) => {
+          r.frames.forEach((el, idx) => {
+            el.classList.toggle('is-active', idx === currentIdx);
+            el.classList.toggle('is-hidden', idx !== currentIdx);
+          });
+          if (r.caption) {
+            r.caption.textContent = `Opción #${cand.code} · ${cand.label}`;
+          }
+        });
+      }, 1650);
+    })();
   </script>
 </body>
 </html>
