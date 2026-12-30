@@ -2157,99 +2157,141 @@
       </details>
 
       <!-- DESPLEGABLE DE BENCHMARKING DE COMPETENCIA & MOATS -->
-      <details class="group swiss-card rounded-2xl overflow-hidden" open>
+      <details id="comercialBenchmarking" class="group swiss-card rounded-2xl overflow-hidden border-t-4 border-t-emerald-700" open>
         <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4 select-none">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center font-mono font-bold text-xs text-emerald-800 shrink-0">
               BM
             </div>
             <div>
-              <h3 class="text-sm font-bold text-slate-900 font-mono uppercase tracking-wider">
-                Benchmarking de Competencia &amp; Fosos Defensivos (Moats)
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 font-sans tracking-tight">
+                Comparativa con Otras Plataformas (Chile y el Mundo)
               </h3>
-              <p class="text-xs text-slate-500 font-mono">Actores globales + ecosistema chileno (PRaCT CR2, CampoClima, Cogrowers, Agrio, INIA).</p>
+              <p class="text-xs text-slate-600 font-sans mt-0.5">
+                En qué se diferencia nuestra propuesta frente a las apps gratuitas chilenas, el visor del CR2 (PRaCT) y las empresas comerciales de riego/sensores.
+              </p>
             </div>
           </div>
-          <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+          <svg class="w-4 h-4 text-slate-500 group-open:rotate-180 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
         </summary>
-        <div class="px-5 pb-5 pt-2 border-t border-slate-200 accordion-content space-y-4">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left font-sans text-xs border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 uppercase font-bold text-[11px]">
-                <tr>
-                  <th class="p-3">Actor / Plataforma</th>
-                  <th class="p-3">Enfoque Primario</th>
-                  <th class="p-3">Acceso / Costo</th>
-                  <th class="p-3">Limitación Principal</th>
-                  <th class="p-3 text-emerald-800">Ventaja AgroTech (5E + Gemelo + KioT)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700">
-                <tr class="hover:bg-slate-50/70">
-                  <td class="p-3 font-bold text-slate-900">WiseConn / DropControl (Chile/EE.UU.)</td>
-                  <td class="p-3">Control hidráulico y telemetría de válvulas</td>
-                  <td class="p-3 font-mono">CAPEX US$3k–6k + SaaS US$100/m</td>
-                  <td class="p-3">Sistema cerrado; sin gemelo 3D ni certificación de biodiversidad</td>
-                  <td class="p-3 font-semibold text-emerald-800">Holístico (riego + helada + cuenca 5E + trazabilidad)</td>
-                </tr>
-                <tr class="hover:bg-slate-50/70">
-                  <td class="p-3 font-bold text-slate-900">Pessl / METOS (Austria)</td>
-                  <td class="p-3">Estaciones meteorológicas tradicionales</td>
-                  <td class="p-3 font-mono">CAPEX US$4k–8k + Licencias</td>
-                  <td class="p-3">Cajas negras; repuestos importados lentos</td>
-                  <td class="p-3 font-semibold text-emerald-800">Fabricación y soporte local en Maule</td>
-                </tr>
-                <tr class="hover:bg-slate-50/70">
-                  <td class="p-3 font-bold text-slate-900">Arable Labs (EE.UU.)</td>
-                  <td class="p-3">Sensor solar todo-en-uno para dosel</td>
-                  <td class="p-3 font-mono">SaaS US$1.5k–2.2k / año</td>
-                  <td class="p-3">Sin sondas de suelo profundo; costo alto para medianos</td>
-                  <td class="p-3 font-semibold text-emerald-800">Perfil real 0–150 cm + precio accesible</td>
-                </tr>
-                <tr class="hover:bg-slate-50/70">
-                  <td class="p-3 font-bold text-slate-900">Kilimo (Argentina / LatAm)</td>
-                  <td class="p-3">Software satelital de balance hídrico</td>
-                  <td class="p-3 font-mono">B2B / SaaS</td>
-                  <td class="p-3">Ciego a microclima catabático / heladas (sin hardware)</td>
-                  <td class="p-3 font-semibold text-emerald-800">Física acoplada + calibración en tierra</td>
-                </tr>
-                <tr class="bg-sky-50/35 hover:bg-sky-50/60">
-                  <td class="p-3 font-bold text-slate-900">PRaCT (CR2 U. de Chile / PUCV · FONDEF)</td>
-                  <td class="p-3">Visor de riesgo y adaptación climática territorial (módulo Agricultura Aconcagua)</td>
-                  <td class="p-3 font-mono">Público / Registro</td>
-                  <td class="p-3">Escala comunal/planificación (sequía, inundación, fuego); no opera predio 3D, riego ni sensores</td>
-                  <td class="p-3 font-semibold text-emerald-800">Baja de cuenca H3 (5E) hasta el cuartel 3D y decisión diaria</td>
-                </tr>
-                <tr class="bg-sky-50/35 hover:bg-sky-50/60">
-                  <td class="p-3 font-bold text-slate-900">CampoClima (MINAGRI / CIREN)</td>
-                  <td class="p-3">App móvil: horas frío, heladas y pronóstico por estación cercana</td>
-                  <td class="p-3 font-mono">Pública gratuita</td>
-                  <td class="p-3">Interpola estación puntual; sin micro-topografía catabática ni balance de suelo</td>
-                  <td class="p-3 font-semibold text-emerald-800">Modelo catabático H3 + Stefan-Boltzmann + suelo 3D</td>
-                </tr>
-                <tr class="bg-sky-50/35 hover:bg-sky-50/60">
-                  <td class="p-3 font-bold text-slate-900">Cogrowers (Chile)</td>
-                  <td class="p-3">App chilena de monitoreo en tiempo real, horas frío y control de heladas</td>
-                  <td class="p-3 font-mono">App / Suscripción</td>
-                  <td class="p-3">Foco en frío/clima; sin acoplamiento hidro-térmico de cuenca ni gemelo 3D</td>
-                  <td class="p-3 font-semibold text-emerald-800">Suite integrada: clima + hidrología + regeneración + mercado</td>
-                </tr>
-                <tr class="bg-sky-50/35 hover:bg-sky-50/60">
-                  <td class="p-3 font-bold text-slate-900">Agrio (Internacional)</td>
-                  <td class="p-3">App agrícola con horas frío (0–7,2 °C) y riesgo de heladas hiperlocal</td>
-                  <td class="p-3 font-mono">Freemium / SaaS</td>
-                  <td class="p-3">Genérica internacional; sin validación local chilena ni física de suelo/cuenca</td>
-                  <td class="p-3 font-semibold text-emerald-800">Validada con hindcasts Chile (Maule/Santa Juana/Licantén)</td>
-                </tr>
-                <tr class="bg-sky-50/35 hover:bg-sky-50/60">
-                  <td class="p-3 font-bold text-slate-900">Agrometeorología INIA (Receso Invernal)</td>
-                  <td class="p-3">Red oficial de estaciones: Horas Frío (7,2 °C), Richardson y Porciones</td>
-                  <td class="p-3 font-mono">Pública abierta</td>
-                  <td class="p-3">Insumo observacional por estación; no es gemelo predictivo ni de manejo predial</td>
-                  <td class="p-3 font-semibold text-emerald-800">Ingerida como referencia en 5E + proyectada espacialmente</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="px-5 pb-5 pt-3 border-t border-slate-200 accordion-content space-y-5">
+          <!-- Guía rápida de lectura en lenguaje claro -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1">
+              <strong class="text-sky-900 block font-sans text-xs">1. Plataformas Públicas y Apps de Clima</strong>
+              <p>Herramientas como <strong>PRaCT (U. de Chile)</strong>, <strong>CampoClima</strong> e <strong>INIA</strong> ayudan a ver pronósticos o proyecciones a largo plazo, pero <strong>no</strong> avisan día a día por WhatsApp a nivel de cuartel ni permiten gestionar el campo.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+              <strong class="text-amber-950 block font-sans text-xs">2. Empresas Comerciales de Sensores o Satélite</strong>
+              <p>Empresas como <strong>WiseConn</strong>, <strong>METOS</strong> o <strong>Arable</strong> requieren comprar equipos caros desde el inicio (US$1.500 a US$8.000), mientras que <strong>Kilimo</strong> o <strong>Agrio</strong> solo miran una parte del problema.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+              <strong class="text-emerald-950 block font-sans text-xs">3. Nuestro Espacio Único</strong>
+              <p>Entramos gratis por WhatsApp (<strong>xAgroAlerta</strong>), entregamos mapas de riesgo completos (<strong>xVisorSatelital</strong>) y ordenamos la gestión diaria del campo (<strong>xGemeloDigital</strong>) sin obligar a comprar equipos al comienzo.</p>
+            </div>
+          </div>
+
+          <!-- Grupo A: Ecosistema Chileno & Apps de Clima -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sky-900 font-mono">A. Plataformas Territoriales y Apps de Clima (Chile y Móvil)</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-sans text-xs border border-slate-200 rounded-xl overflow-hidden">
+                <thead class="bg-sky-50/80 border-b border-slate-200 text-slate-800 font-bold text-[11px]">
+                  <tr>
+                    <th class="p-3 w-48">Plataforma</th>
+                    <th class="p-3">Qué ofrece hoy</th>
+                    <th class="p-3 w-36">Precio / Acceso</th>
+                    <th class="p-3">Qué le falta (Limitación)</th>
+                    <th class="p-3 text-emerald-900">Cómo nos diferenciamos nosotros</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">PRaCT v3.0<span class="block text-[11px] font-normal text-slate-500">CR2 U. de Chile / PUCV (FONDEF)</span></td>
+                    <td class="p-3">Visor público de riesgo climático futuro (sequía, heladas, inundación, incendios) y simulador con 43 medidas de adaptación en Aconcagua, INDAP y ARClim.</td>
+                    <td class="p-3">Gratuita en web (fichas prediales cerradas con clave)</td>
+                    <td class="p-3">Escala gruesa (cuadrantes de 2×2 km, 5×5 km o comunas) y <strong>solo proyecciones futuras anuales</strong>. Declara explícitamente que <strong>no</strong> sirve para alerta temprana diaria ni gestión del campo.</td>
+                    <td class="p-3 font-medium text-emerald-900">Nosotros operamos en tiempo real (diario/horario) a escala de predio y cuartel concreto, conectando alerta, riesgo y decisión operativa.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">CampoClima<span class="block text-[11px] font-normal text-slate-500">MINAGRI / CIREN (Chile)</span></td>
+                    <td class="p-3">Aplicación móvil que conecta con la estación meteorológica más cercana para ver horas frío, avisos de heladas y pronóstico local.</td>
+                    <td class="p-3">Gratuita (Android / iOS)</td>
+                    <td class="p-3">Solo estima usando una estación cercana (a veces a kilómetros); no ve quebradas o zonas bajas donde cae el aire frío ni mide agua en el suelo.</td>
+                    <td class="p-3 font-medium text-emerald-900"><strong>xAgroAlerta</strong> + <strong>xVisorSatelital</strong> calculan el frío según el relieve exacto de cada predio y permiten generar informes o carpetas CNR adentro.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Cogrowers<span class="block text-[11px] font-normal text-slate-500">Chile (App + Sensores)</span></td>
+                    <td class="p-3">Aplicación chilena de monitoreo climático en tiempo real que calcula acumulación de horas frío y ayuda en el control de heladas.</td>
+                    <td class="p-3">Suscripción / App comercial</td>
+                    <td class="p-3">Se concentra principalmente en frío y heladas; no integra riesgo de incendios, balance de cuenca, suelos profundos ni administración integral del predio.</td>
+                    <td class="p-3 font-medium text-emerald-900">Cubrimos los 4 riesgos (agua, fuego, aire/heladas, tierra) y sumamos la gestión completa de cultivos, ganado y recursos en <strong>xGemeloDigital</strong>.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Agrio<span class="block text-[11px] font-normal text-slate-500">Internacional (App Móvil)</span></td>
+                    <td class="p-3">App agrícola global con calculadora de horas frío (0 °C a 7,2 °C) y pronóstico hiperlocal de riesgo de heladas.</td>
+                    <td class="p-3">Gratuita básica / Pago mensual</td>
+                    <td class="p-3">Es genérica internacional: no está validada con eventos reales en Chile ni adaptada a trámites chilenos (CNR, DGA) o exportación europea.</td>
+                    <td class="p-3 font-medium text-emerald-900">Validada con casos chilenos reales (Maule, Santa Juana, Licantén) y conectada a Pasaporte Verde UE y Carpeta Técnica CNR.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Agrometeorología INIA<span class="block text-[11px] font-normal text-slate-500">Red Oficial de Estaciones</span></td>
+                    <td class="p-3">Plataforma web abierta con estaciones oficiales en todo Chile; calcula Horas Frío (7,2 °C), Unidades de Richardson y Porciones de Frío.</td>
+                    <td class="p-3">Pública y abierta (sin registro)</td>
+                    <td class="p-3">Muestra el dato de cada estación física puntual; no envía alertas personalizadas por predio ni proyecta mapas de suelo o riesgo.</td>
+                    <td class="p-3 font-medium text-emerald-900"><strong>No es rival, es insumo:</strong> tomamos sus datos oficiales como referencia para calibrar nuestros modelos en el valle central.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Grupo B: Empresas Comerciales de Riego, Sensores y Satélite -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-800 font-mono">B. Empresas Comerciales de Riego, Estaciones y Satélite</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left font-sans text-xs border border-slate-200 rounded-xl overflow-hidden">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-800 font-bold text-[11px]">
+                  <tr>
+                    <th class="p-3 w-48">Empresa</th>
+                    <th class="p-3">Qué vende hoy</th>
+                    <th class="p-3 w-36">Costo Aproximado</th>
+                    <th class="p-3">Qué le falta (Limitación)</th>
+                    <th class="p-3 text-emerald-900">Cómo nos diferenciamos nosotros</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">WiseConn / DropControl<span class="block text-[11px] font-normal text-slate-500">Chile / EE.UU.</span></td>
+                    <td class="p-3">Equipos en terreno y software para controlar bombas, válvulas y riego tecnificado.</td>
+                    <td class="p-3">Inversión inicial US$3.000–6.000 + US$100/mes</td>
+                    <td class="p-3">Requiere comprar e instalar hardware caro desde el día 1; sistema cerrado sin gestión de permacultura, ganado ni riesgo de incendios.</td>
+                    <td class="p-3 font-medium text-emerald-900">Partimos 100% en software sin inversión inicial en equipos; los sensores físicos entran recién en Fase 2 cuando el cliente ya confía.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Kilimo<span class="block text-[11px] font-normal text-slate-500">Argentina / LatAm</span></td>
+                    <td class="p-3">Software satelital para decidir cuánto y cuándo regar.</td>
+                    <td class="p-3">Suscripción para empresas agrícolas</td>
+                    <td class="p-3">Solo mira el riego vía satélite; no cubre heladas nocturnas, incendios, manejo de animales ni diseño del predio.</td>
+                    <td class="p-3 font-medium text-emerald-900">Integramos agua + incendios + heladas + gestión diaria del predio en un mismo ecosistema conectado.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Pessl / METOS<span class="block text-[11px] font-normal text-slate-500">Austria (Global)</span></td>
+                    <td class="p-3">Estaciones meteorológicas físicas tradicionales de alta gama.</td>
+                    <td class="p-3">US$4.000–8.000 por equipo + licencias</td>
+                    <td class="p-3">Costo muy alto para agricultores medianos; si falla una pieza, los repuestos importados demoran semanas.</td>
+                    <td class="p-3 font-medium text-emerald-900">Acompañamiento local en el Maule (Rudi y Luis) y modelo escalable desde una alerta gratuita en WhatsApp.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">Arable Labs<span class="block text-[11px] font-normal text-slate-500">Estados Unidos</span></td>
+                    <td class="p-3">Sensor solar compacto todo-en-uno para medir clima sobre el cultivo.</td>
+                    <td class="p-3">US$1.500–2.200 al año por equipo</td>
+                    <td class="p-3">No mide humedad real en profundidad del suelo (raíces) y su costo anual es elevado para el mercado mediano chileno.</td>
+                    <td class="p-3 font-medium text-emerald-900">Estimamos humedad por capas de suelo desde Fase 1 con modelos virtuales y en Fase 2 bajamos con sondas profundas locales.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </details>
@@ -4019,6 +4061,8 @@ flowchart TD
       gobernanza: 'gobernanza',
       ciencia: 'ciencia',
       comercial: 'comercial',
+      benchmarking: 'comercial',
+      comparativa: 'comercial',
       mrv: 'informes',
       informes: 'informes',
       'war-room': 'boardroom',
@@ -4042,14 +4086,27 @@ flowchart TD
       return SLUG_TO_TAB[candidate] || null;
     }
 
+    function handleSectionAnchorFromHash() {
+      const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+      if (rawHash === 'benchmarking' || rawHash === 'comparativa') {
+        const bm = document.getElementById('comercialBenchmarking');
+        if (bm) {
+          bm.open = true;
+          setTimeout(() => bm.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+      }
+    }
+
     window.addEventListener('hashchange', () => {
       const targetTab = resolveTabFromLocation() || 'landing';
       if (targetTab !== currentTab) setTab(targetTab, false);
+      handleSectionAnchorFromHash();
     });
 
     window.addEventListener('popstate', () => {
       const targetTab = resolveTabFromLocation() || 'landing';
       if (targetTab !== currentTab) setTab(targetTab, false);
+      handleSectionAnchorFromHash();
     });
 
     const IS_LOCAL_HQ_BACKEND = ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -4953,6 +5010,7 @@ flowchart TD
     if (initialTabFromSlug && initialTabFromSlug !== 'landing') {
       setTab(initialTabFromSlug, false);
     }
+    handleSectionAnchorFromHash();
 
     loadTemplatesCatalog();
     refreshLiveTelemetry();
