@@ -3,13 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informe de Auditoría Retrospectiva Ciega: Megainundaciones 2023 • AgriTwin</title>
+    <title>Paper 3 · Auditoría Retrospectiva Ciega: Megainundaciones 2023 • 5E Quinto Elemento</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        function runKaTeXRender() {
+            if (typeof renderMathInElement === "function") {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "\\[", right: "\\]", display: true},
+                        {left: "$", right: "$", display: false},
+                        {left: "\\(", right: "\\)", display: false}
+                    ],
+                    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"],
+                    throwOnError: false,
+                    errorColor: "#ef4444"
+                });
+                return true;
+            }
+            return false;
+        }
+        document.addEventListener("DOMContentLoaded", function() {
+            var retries = 0;
+            function initKaTeX() {
+                if (!runKaTeXRender() && retries < 80) {
+                    retries++;
+                    setTimeout(initKaTeX, 60);
+                }
+            }
+            initKaTeX();
+        });
+        window.addEventListener("load", runKaTeXRender);
+    </script>
     <style>
         :root {
             --bg-page: #f4f6f9;
@@ -227,6 +257,23 @@
         }
         .action-banner a:hover { opacity: 0.9; transform: translateY(-1px); }
 
+        /* Renderizado KaTeX visible y de alto contraste */
+        .katex {
+            font-size: 1.05em;
+            color: var(--text-main);
+        }
+        .katex-display {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 18px 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            color: var(--text-main);
+        }
+
         @media (max-width: 768px) {
             .sheet { padding: 32px 20px; }
             .figure-grid { grid-template-columns: 1fr; }
@@ -245,7 +292,7 @@
     <!-- BARRA SUPERIOR DE HERRAMIENTAS EDITORIALES -->
     <header class="top-toolbar">
         <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-weight:800; font-family:'JetBrains Mono'; font-size:13px; color:#38bdf8;">AGRITWIN &bull; PAPER 3</span>
+            <span style="font-weight:800; font-family:'JetBrains Mono'; font-size:13px; color:#38bdf8;">5E QUINTO ELEMENTO &bull; PAPER 3</span>
             <span style="color:#64748b;">|</span>
             <span style="font-weight:600; color:#e2e8f0;">Auditoría Retrospectiva Ciega: Megainundaciones 2023</span>
         </div>
@@ -277,9 +324,13 @@
 
         <h1>Auditoría Retrospectiva Ciega de Megainundaciones por Ríos Atmosféricos (Licantén · Longaví · Ancoa 2023)</h1>
         
-        <p style="font-size:1.05em; color:var(--text-muted); margin-bottom:28px;">
+        <p style="font-size:1.05em; color:var(--text-muted); margin-bottom:16px;">
             <strong>Protocolo Canónico:</strong> Retro-Proyección Ciega Hidrodinámica $T-48\text{h}$ (HAND / Saint-Venant 2D + Forzamiento ERA5 $IVT$) contrastada de forma trilateral contra la huella satelital Radar Sentinel-1 SAR Banda C ($\sigma_0 < -18\text{ dB}$) y registros limnigráficos oficiales de la Dirección General de Aguas (DGA).
         </p>
+
+        <div style="margin:0 0 22px;padding:10px 14px;border-left:3px solid #0f766e;background:#f8fafc;font-size:0.9em;line-height:1.5;color:#334155;">
+            <strong>Alcance de Producto (5E Quinto Elemento vs. xGemeloDigital):</strong> La modelación hidrodinámica de cuenca y su validación SAR pertenecen a <strong>5E Quinto Elemento</strong> (Serie 5E · Paper 3). Las referencias a retención <em>Keyline</em> se conservan como evidencia hidrológica general de atenuación de hidrogramas; la gestión y diseño predial de obras Keyline/permacultura corresponden exclusivamente a <strong>xGemeloDigital</strong> (Serie Predial · Paper 1a).
+        </div>
 
         <!-- BANNER DE ENLACE DIRECTO AL VISOR SATELITAL -->
         <div class="action-banner">
@@ -384,7 +435,7 @@
         <div style="margin: 2rem 0; text-align: center;">
             <img src="figures/fig16_clausius_clapeyron_isotherm_scaling.png" alt="Figura 16: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid #cbd5e1;">
             <p style="font-size: 11.5px; color: #475569; margin-top: 8px; text-align: left; line-height: 1.5;">
-                <strong>Figura 16: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline en Crecidas Aluviales (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Amplificación de masa de vapor atmosférico según Clausius-Clapeyron: escalamiento de 24h ($+6.8\%/^\circ\text{C}$) frente a super-CC en intensidades horarias pico ($+11.8\%/^\circ\text{C}$). En el río atmosférico del Maule 2023 ($\Delta T = +2.5\,{}^{\circ}\text{C}$), el forzante pluvial horario se incrementó en $+34.3\%$. (B) Ascenso altitudinal de la Isoterma $0^\circ\text{C}$ desde $2.200\text{ m}$ a $2.585\text{ m s.n.m.}$, expandiendo la superficie pluvial líquida activa del $69.5\%$ al $82.5\%$ de la cuenca andina. (C) Respuesta hidrológica comparativa en Río Longaví: el hidrograma con escalamiento CC amplifica el caudal pico de $85.0\text{ m}^3/\text{s}$ a $135.6\text{ m}^3/\text{s}$ ($+59.6\%$), mientras que la red de zanjas y tranque Keyline de $18.500\text{ m}^3$ disipa el pico a $105.2\text{ m}^3/\text{s}$ (atenuación de $-22.4\%$) y gana $+2.4\text{ horas}$ de retardo para evacuación.
+                <strong>Figura 16: Termodinámica de Clausius-Clapeyron, Ascenso de Isoterma 0°C y Amortiguación Keyline en Crecidas Aluviales (Script R Canónico: <code>scripts/r_v3_2_physics_thermo_vorticity_benchmark.R</code>).</strong> (A) Amplificación de masa de vapor atmosférico según Clausius-Clapeyron: escalamiento de 24h ($+6.8\%/^\circ\text{C}$) frente a super-CC en intensidades horarias pico ($+11.8\%/^\circ\text{C}$). En el río atmosférico del Maule 2023 ($\Delta T = +2.5\,^\circ\text{C}$), el forzante pluvial horario se incrementó en $+34.3\%$. (B) Ascenso altitudinal de la Isoterma $0^\circ\text{C}$ desde $2.200\text{ m}$ a $2.585\text{ m s.n.m.}$, expandiendo la superficie pluvial líquida activa del $69.5\%$ al $82.5\%$ de la cuenca andina. (C) Respuesta hidrológica comparativa en Río Longaví: el hidrograma con escalamiento CC amplifica el caudal pico de $85.0\text{ m}^3/\text{s}$ a $135.6\text{ m}^3/\text{s}$ ($+59.6\%$), mientras que la red de zanjas y tranque Keyline de $18.500\text{ m}^3$ disipa el pico a $105.2\text{ m}^3/\text{s}$ (atenuación de $-22.4\%$) y gana $+2.4\text{ horas}$ de retardo para evacuación.
             </p>
         </div>
 

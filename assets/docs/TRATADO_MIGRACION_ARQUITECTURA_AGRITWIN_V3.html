@@ -194,9 +194,16 @@
 
     .katex {
       color: #000000 !important;
+      font-size: 1.04em;
     }
     .katex-display {
-      margin: 11pt 0 !important;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 10pt 14pt;
+      margin: 12pt 0 !important;
+      overflow-x: auto;
       page-break-inside: avoid;
     }
 
@@ -543,17 +550,30 @@
       mathStore[+k].replace(/&/g, '&amp;').replace(/</g, '&lt;'));
     document.getElementById('content').innerHTML = parsedHtml;
 
-    if (window.renderMathInElement) {
-      renderMathInElement(document.getElementById('content'), {
-        delimiters: [
-          {left: '$$', right: '$$', display: true},
-          {left: '$', right: '$', display: false},
-          {left: '\\(', right: '\\)', display: false},
-          {left: '\\[', right: '\\]', display: true}
-        ],
-        throwOnError: false
-      });
+    function renderTratadoMath() {
+      if (typeof window.renderMathInElement === 'function') {
+        renderMathInElement(document.getElementById('content'), {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'svg'],
+          throwOnError: false,
+          errorColor: '#dc2626'
+        });
+        return true;
+      }
+      return false;
     }
+    if (!renderTratadoMath()) {
+      let mathRetries = 0;
+      const mathTimer = setInterval(() => {
+        if (renderTratadoMath() || ++mathRetries > 80) clearInterval(mathTimer);
+      }, 60);
+    }
+    window.addEventListener('load', renderTratadoMath);
 
     let isMermaidReady = false;
 
