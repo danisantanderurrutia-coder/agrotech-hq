@@ -2339,10 +2339,19 @@
             </a>
           </div>
         </div>
+
+        <!-- Sub-filtro limpio de Radiografía -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 font-mono text-[11px]">
+            <button onclick="filterRadiografiaScope('diagnostico')" id="radiografiaFilter_diagnostico" class="px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all">Diagnóstico &amp; Acuerdos</button>
+            <button onclick="filterRadiografiaScope('drive')" id="radiografiaFilter_drive" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">Documentos Drive (6 PDFs)</button>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">Enlace directo PDFs: <code class="text-slate-800 font-bold">#drive</code></span>
+        </div>
       </div>
 
-      <!-- Repositorio Directo de los 6 Documentos (assets/drive/*.pdf) -->
-      <div class="space-y-3">
+      <!-- VISTA 2 RADIOLOGÍA: Repositorio Directo de los 6 Documentos (assets/drive/*.pdf) -->
+      <div id="radiografiaScope_drive" class="space-y-3 hidden">
         <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1">
           <span class="uppercase tracking-wider font-bold text-slate-800">Documentos Fuente del Equipo (Lectura y Descarga Directa)</span>
           <span>6 PDFs • 5.9 MB Total</span>
@@ -2459,6 +2468,8 @@
         </div>
       </div>
 
+      <!-- VISTA 1 RADIOGRAFÍA: Diagnóstico Cruzado + 5 Acuerdos -->
+      <div id="radiografiaScope_diagnostico" class="space-y-6">
       <!-- Diagnóstico Cruzado: Consensos vs Tensiones Estructurales -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Consensos -->
@@ -2551,6 +2562,7 @@
             <p class="text-[11px] text-slate-600 font-sans">Cerrar nombre oficial, dedicación por miembro, vesting 4y/1y y estructura compatible con CORFO.</p>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -3509,43 +3521,54 @@ flowchart TD
     <section id="tab_informes" class="space-y-6 hidden">
       
       <!-- Encabezado de Sección y Estado de Red Federada -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-5 rounded-xl bg-white border border-slate-200 shadow-sm">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="text-emerald-700 text-lg"></span>
-            <h2 class="text-lg font-bold text-slate-900 tracking-tight">Centro de Documentación & Informes Maestros</h2>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
-              Dossier Compiler
-            </span>
+      <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-emerald-700 text-lg"></span>
+              <h2 class="text-lg font-bold text-slate-900 tracking-tight">Centro de Documentación, Papers &amp; Informes Maestros</h2>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                MRV &amp; Dossiers
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-mono mt-1">
+              Elige una vista limpia: <strong>Compilador &amp; Dossiers</strong>, <strong>Biblioteca Científica (Papers)</strong> o <strong>Telemetría &amp; Vault Local</strong>.
+            </p>
           </div>
-          <p class="text-xs text-slate-500 font-mono mt-1">
-            Federación de telemetría multi-puerto (:7772, :7773, :7774) inyectada en plantillas canónicas de Obsidian.
-          </p>
+
+          <!-- Badges de Estado de Fuentes Federadas -->
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+              <span>:7773 Predial</span>
+              <span id="badgeSrcAgritwin" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-700">CARGANDO</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+              <span>:7774 Cuenca</span>
+              <span id="badgeSrcAgrotwin" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-500/10 border border-blue-500/20 text-blue-400">CARGANDO</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
+              <span>:7772 MRV</span>
+              <span id="badgeSrcRewild" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-cyan-500/10 border border-cyan-500/20 text-sky-700">CARGANDO</span>
+            </div>
+            <button onclick="refreshLiveTelemetry()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors text-xs flex items-center gap-1.5 font-medium">
+              Refrescar
+            </button>
+          </div>
         </div>
 
-        <!-- Badges de Estado de Fuentes Federadas -->
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-            <span></span>
-            <span>:7773 Predial</span>
-            <span id="badgeSrcAgritwin" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-700">CARGANDO</span>
+        <!-- Sub-filtro limpio de 05 MRV -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 font-mono text-[11px]">
+            <button onclick="filterMrvScope('compilador')" id="mrvFilter_compilador" class="px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all">Compilador &amp; Dossiers</button>
+            <button onclick="filterMrvScope('papers')" id="mrvFilter_papers" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">Biblioteca Científica (Papers)</button>
+            <button onclick="filterMrvScope('telemetria')" id="mrvFilter_telemetria" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">Telemetría &amp; Vault Local</button>
           </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-            <span></span>
-            <span>:7774 Cuenca</span>
-            <span id="badgeSrcAgrotwin" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-blue-500/10 border border-blue-500/20 text-blue-400">CARGANDO</span>
-          </div>
-          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">
-            <span></span>
-            <span>:7772 MRV</span>
-            <span id="badgeSrcRewild" class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-cyan-500/10 border border-cyan-500/20 text-sky-700">CARGANDO</span>
-          </div>
-          <button onclick="refreshLiveTelemetry()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors text-xs flex items-center gap-1.5 font-medium">
-            <span></span> Refrescar
-          </button>
+          <span class="text-[11px] font-mono text-slate-500">Enlace directo papers: <code class="text-slate-800 font-bold">#papers</code></span>
         </div>
       </div>
 
+      <!-- VISTA 1 MRV: CATÁLOGO DE LOS 4 INFORMES + COMPILADOR -->
+      <div id="mrvScope_compilador" class="space-y-6">
       <!-- CATÁLOGO DE LOS 4 INFORMES TIPO CANÓNICOS -->
       <div>
         <div class="flex items-center justify-between mb-3">
@@ -3639,8 +3662,10 @@ flowchart TD
 
         </div>
       </div>
+      </div>
 
-      <!-- PAPERS CIENTÍFICOS LISTOS & REPORTE DE MIGRACIÓN (VAULT > RECURSOS) -->
+      <!-- VISTA 2 MRV: PAPERS CIENTÍFICOS LISTOS & REPORTE DE MIGRACIÓN (VAULT > RECURSOS) -->
+      <div id="mrvScope_papers" class="space-y-6 hidden">
       <div class="swiss-card rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
           <div>
@@ -3711,12 +3736,13 @@ flowchart TD
           </div>
         </div>
       </div>
+      </div>
 
       <!-- ESPACIO DE TRABAJO (SPLIT-VIEW PROFESIONAL) -->
       <div id="reportWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- ================= COLUMNA IZQUIERDA: CONTROL, FUENTES Y TELEMETRÍA ================= -->
-        <div id="leftSidebarReports" class="lg:col-span-5 space-y-4">
+        <!-- ================= COLUMNA IZQUIERDA: CONFIGURACIÓN ================= -->
+        <div id="leftSidebarReports" class="lg:col-span-4 space-y-4">
           
           <!-- Selector de Plantilla y Accionador Primario -->
           <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3.5 font-mono text-xs">
@@ -3749,87 +3775,10 @@ flowchart TD
             </div>
           </div>
 
-          <!-- Checklist de Fuentes Federadas y Telemetría Viva -->
-          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 font-mono text-xs">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-              <strong class="text-slate-900 flex items-center gap-2 text-xs uppercase tracking-wider">
-                <span></span> Telemetría Viva Federada
-              </strong>
-              <span id="telemetryStatusSummary" class="text-[10px] text-slate-500">Actualizado</span>
-            </div>
-
-            <div class="space-y-2">
-              
-              <!-- Fuente 1: AgriTwin :7773 -->
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-slate-800 font-bold text-[11px]"> AgriTwin Predial (:7773)</span>
-                  <span id="tagAgritwin" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">
-                    [EN VIVO]
-                  </span>
-                </div>
-                <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 font-sans pt-0.5">
-                  <div>Humedad 0-20cm: <strong id="valFDR20" class="text-slate-800 font-mono">32.5%</strong></div>
-                  <div>Tranque 18.5k: <strong id="valTranque" class="text-slate-800 font-mono">16.420 m³</strong></div>
-                  <div>Helada 05:30AM: <strong id="valHelada" class="text-emerald-700 font-mono">PREVENTIVA</strong></div>
-                  <div>Rotación PRV: <strong id="valPRV" class="text-slate-800 font-mono">1.8 UGM/ha</strong></div>
-                </div>
-              </div>
-
-              <!-- Fuente 2: AgroTwin :7774 -->
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-slate-800 font-bold text-[11px]"> AgroTwin Territorial (:7774)</span>
-                  <span id="tagAgrotwin" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                    [EN VIVO]
-                  </span>
-                </div>
-                <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 font-sans pt-0.5">
-                  <div>Caudal Longaví: <strong id="valLongavi" class="text-slate-800 font-mono">185 m³/s</strong></div>
-                  <div>Embalse Bullileo: <strong id="valBullileo" class="text-slate-800 font-mono">84.2 Hm³</strong></div>
-                  <div>Índice FWI: <strong id="valFWI" class="text-amber-700 font-mono">28.4 (Alto)</strong></div>
-                  <div>Viento Puelche: <strong id="valPuelche" class="text-red-400 font-mono">32.5 km/h</strong></div>
-                </div>
-              </div>
-
-              <!-- Fuente 3: Rewild :7772 -->
-              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-slate-800 font-bold text-[11px]"> Rewild Suite MRV (:7772)</span>
-                  <span id="tagRewild" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-cyan-500/10 text-sky-700 border border-cyan-500/20">
-                    [EN VIVO]
-                  </span>
-                </div>
-                <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 font-sans pt-0.5">
-                  <div>Captura Carbono: <strong id="valCarbono" class="text-slate-800 font-mono">4.8 tCO₂e/ha</strong></div>
-                  <div>Línea Base EUDR: <strong class="text-emerald-700 font-mono">100% Cero Def.</strong></div>
-                  <div>NDVI Predial: <strong id="valNDVI" class="text-slate-800 font-mono">0.78</strong></div>
-                  <div>Hash MRV: <strong id="valHashMRV" class="text-slate-700 font-mono">0x8f2d4a19c6e</strong></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Historial de Informes Guardados en Vault -->
-          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5 font-mono text-xs">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-              <strong class="text-slate-700 flex items-center gap-2">
-                Informes en Vault (`/Informes Generados/`)
-              </strong>
-              <button onclick="loadGeneratedReports()" class="text-[10px] text-slate-500 hover:text-slate-900 transition-colors">
-                 Refrescar
-              </button>
-            </div>
-            <div id="generatedReportsList" class="space-y-1 max-h-44 overflow-y-auto pr-1">
-              <div class="text-slate-500 text-center py-4">Cargando informes guardados...</div>
-            </div>
-          </div>
-
         </div>
 
         <!-- ================= COLUMNA DERECHA: PREVISUALIZADOR WYSIWYG ================= -->
-        <div id="rightPreviewReports" class="lg:col-span-7 space-y-4">
+        <div id="rightPreviewReports" class="lg:col-span-8 space-y-4">
           
           <div id="reportPreviewPanel" class="rounded-xl bg-white border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             
@@ -3942,6 +3891,78 @@ flowchart TD
 
         </div>
 
+      </div>
+
+      <!-- VISTA 3 MRV: TELEMETRÍA VIVA FEDERADA & VAULT LOCAL -->
+      <div id="mrvScope_telemetria" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hidden">
+        <!-- Checklist de Fuentes Federadas y Telemetría Viva -->
+        <div class="lg:col-span-7 p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <strong class="text-slate-900 flex items-center gap-2 text-xs uppercase tracking-wider">
+              Telemetría Viva Federada (Puertos Locales)
+            </strong>
+            <span id="telemetryStatusSummary" class="text-[10px] text-slate-500">Actualizado</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Fuente 1: AgriTwin :7773 -->
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-800 font-bold text-[11px]">AgriTwin Predial (:7773)</span>
+                <span id="tagAgritwin" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">[EN VIVO]</span>
+              </div>
+              <div class="space-y-1 text-[10px] text-slate-500 font-sans pt-0.5">
+                <div>Humedad 0-20cm: <strong id="valFDR20" class="text-slate-800 font-mono">32.5%</strong></div>
+                <div>Tranque 18.5k: <strong id="valTranque" class="text-slate-800 font-mono">16.420 m³</strong></div>
+                <div>Helada 05:30AM: <strong id="valHelada" class="text-emerald-700 font-mono">PREVENTIVA</strong></div>
+                <div>Rotación PRV: <strong id="valPRV" class="text-slate-800 font-mono">1.8 UGM/ha</strong></div>
+              </div>
+            </div>
+
+            <!-- Fuente 2: AgroTwin :7774 -->
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-800 font-bold text-[11px]">AgroTwin Territorial (:7774)</span>
+                <span id="tagAgrotwin" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">[EN VIVO]</span>
+              </div>
+              <div class="space-y-1 text-[10px] text-slate-500 font-sans pt-0.5">
+                <div>Caudal Longaví: <strong id="valLongavi" class="text-slate-800 font-mono">185 m³/s</strong></div>
+                <div>Embalse Bullileo: <strong id="valBullileo" class="text-slate-800 font-mono">84.2 Hm³</strong></div>
+                <div>Índice FWI: <strong id="valFWI" class="text-amber-700 font-mono">28.4 (Alto)</strong></div>
+                <div>Viento Puelche: <strong id="valPuelche" class="text-red-400 font-mono">32.5 km/h</strong></div>
+              </div>
+            </div>
+
+            <!-- Fuente 3: Rewild :7772 -->
+            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-800 font-bold text-[11px]">Rewild Suite MRV (:7772)</span>
+                <span id="tagRewild" class="text-[9px] px-1.5 py-0.2 rounded font-bold bg-cyan-500/10 text-sky-700 border border-cyan-500/20">[EN VIVO]</span>
+              </div>
+              <div class="space-y-1 text-[10px] text-slate-500 font-sans pt-0.5">
+                <div>Captura Carbono: <strong id="valCarbono" class="text-slate-800 font-mono">4.8 tCO₂e/ha</strong></div>
+                <div>Línea Base EUDR: <strong class="text-emerald-700 font-mono">100% Cero Def.</strong></div>
+                <div>NDVI Predial: <strong id="valNDVI" class="text-slate-800 font-mono">0.78</strong></div>
+                <div>Hash MRV: <strong id="valHashMRV" class="text-slate-700 font-mono">0x8f2d4a19c6e</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial de Informes Guardados en Vault -->
+        <div class="lg:col-span-5 p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <strong class="text-slate-700 flex items-center gap-2">
+              Informes en Vault (`/Informes Generados/`)
+            </strong>
+            <button onclick="loadGeneratedReports()" class="text-[10px] text-slate-500 hover:text-slate-900 transition-colors">
+               Refrescar
+            </button>
+          </div>
+          <div id="generatedReportsList" class="space-y-1 max-h-56 overflow-y-auto pr-1">
+            <div class="text-slate-500 text-center py-4">Cargando informes guardados...</div>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -4083,10 +4104,12 @@ flowchart TD
       comparativa: 'comercial',
       mrv: 'informes',
       informes: 'informes',
+      papers: 'informes',
       'war-room': 'boardroom',
       'war-room-3d': 'boardroom',
       boardroom: 'boardroom',
       radiografia: 'radiografia',
+      drive: 'radiografia',
       equipo: 'equipo',
       infra: 'infra',
       holding: 'holding',
@@ -4126,6 +4149,49 @@ flowchart TD
       });
     }
 
+    function filterRadiografiaScope(scope) {
+      const blocks = {
+        diagnostico: document.getElementById('radiografiaScope_diagnostico'),
+        drive: document.getElementById('radiografiaScope_drive')
+      };
+      Object.keys(blocks).forEach(k => {
+        if (!blocks[k]) return;
+        if (k === scope) blocks[k].classList.remove('hidden');
+        else blocks[k].classList.add('hidden');
+      });
+      ['diagnostico', 'drive'].forEach(btnKey => {
+        const btn = document.getElementById(`radiografiaFilter_${btnKey}`);
+        if (!btn) return;
+        if (btnKey === scope) {
+          btn.className = 'px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all';
+        } else {
+          btn.className = 'px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all';
+        }
+      });
+    }
+
+    function filterMrvScope(scope) {
+      const compilador = document.getElementById('mrvScope_compilador');
+      const workspace = document.getElementById('reportWorkspace');
+      const papers = document.getElementById('mrvScope_papers');
+      const telemetria = document.getElementById('mrvScope_telemetria');
+      const showCompilador = scope === 'compilador';
+      if (compilador) compilador.classList.toggle('hidden', !showCompilador);
+      if (workspace) workspace.classList.toggle('hidden', !showCompilador);
+      if (papers) papers.classList.toggle('hidden', scope !== 'papers');
+      if (telemetria) telemetria.classList.toggle('hidden', scope !== 'telemetria');
+
+      ['compilador', 'papers', 'telemetria'].forEach(btnKey => {
+        const btn = document.getElementById(`mrvFilter_${btnKey}`);
+        if (!btn) return;
+        if (btnKey === scope) {
+          btn.className = 'px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all';
+        } else {
+          btn.className = 'px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all';
+        }
+      });
+    }
+
     function handleSectionAnchorFromHash() {
       const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
       if (rawHash === 'benchmarking' || rawHash === 'comparativa') {
@@ -4137,6 +4203,14 @@ flowchart TD
         }
       } else if (rawHash === 'comercial') {
         filterComercialScope('productos');
+      } else if (rawHash === 'papers') {
+        filterMrvScope('papers');
+      } else if (rawHash === 'mrv' || rawHash === 'informes') {
+        filterMrvScope('compilador');
+      } else if (rawHash === 'drive') {
+        filterRadiografiaScope('drive');
+      } else if (rawHash === 'radiografia') {
+        filterRadiografiaScope('diagnostico');
       }
     }
 
