@@ -1841,26 +1841,37 @@
 
     <!-- ==================== MÓDULO 04: TRACCIÓN COMERCIAL & FLUJO DE CAJA ==================== -->
     <section id="tab_comercial" class="space-y-6 hidden">
-      <div class="p-6 rounded-2xl swiss-card relative overflow-hidden shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="p-6 rounded-2xl swiss-card relative overflow-hidden shadow-2xl space-y-4">
         <div>
           <div class="flex items-center gap-2 mb-1.5">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono text-orange-700 bg-orange-500/10 border border-orange-500/20 font-bold">
               <span class="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse"></span>
-              COMITÉ IV • COMERCIAL & CRECIMIENTO
+              COMITÉ IV • COMERCIAL &amp; CRECIMIENTO
             </span>
             <span class="text-slate-500 font-mono text-xs">•</span>
-            <span class="text-xs font-mono text-slate-500">Venta B2B Agrícolas & Embudo B2C $0 Inventario</span>
+            <span class="text-xs font-mono text-slate-500">Portafolio xNombre • Comparativa • Pipeline B2B/B2C</span>
           </div>
           <h2 class="text-2xl font-bold text-slate-900 tracking-tight font-sans">
-            Motor Comercial, Pipeline B2B & Caja Inmediata B2C
+            Estrategia Comercial, Portafolio &amp; Comparativa
           </h2>
           <p class="text-xs text-slate-500 font-mono mt-1">
-            Arquitectura de productos en 3 fases (prefijo provisional <strong>xNombre</strong>): separación oficial entre <strong>xVisorSatelital</strong> (territorio y 4 Elementos) y <strong>xGemeloDigital / xAgriTwin</strong> (gestión operativa de predio), unidos por <strong>xEcosystemMonitor</strong>.
+            Selecciona una vista para trabajar sin ruido: <strong>Portafolio (xNombre)</strong>, <strong>Comparativa (Benchmarking)</strong> o <strong>Asesores &amp; Pipeline</strong>.
           </p>
+        </div>
+
+        <!-- Sub-filtro limpio por vista comercial -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200 font-mono text-[11px]">
+            <button onclick="filterComercialScope('productos')" id="comercialFilter_productos" class="px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all">Portafolio (xNombre)</button>
+            <button onclick="filterComercialScope('benchmarking')" id="comercialFilter_benchmarking" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">Comparativa (Benchmarking)</button>
+            <button onclick="filterComercialScope('pipeline')" id="comercialFilter_pipeline" class="px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">Asesores &amp; Pipeline</button>
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">Enlace directo comparativa: <code class="text-slate-800 font-bold">#benchmarking</code></span>
         </div>
       </div>
 
-      <!-- INTRODUCCIÓN + CATÁLOGO OFICIAL DE PRODUCTOS "xNombre" EN 3 FASES -->
+      <!-- VISTA 1: INTRODUCCIÓN + CATÁLOGO OFICIAL DE PRODUCTOS "xNombre" EN 3 FASES -->
+      <div id="comercialScope_productos" class="space-y-6">
       <div class="swiss-card rounded-2xl p-6 space-y-5 border-t-4 border-t-emerald-700">
         <div class="space-y-2 border-b border-slate-200 pb-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1991,7 +2002,10 @@
           </div>
         </div>
       </div>
+      </div>
 
+      <!-- VISTA 3: ASESORES & PIPELINE COMERCIAL -->
+      <div id="comercialScope_pipeline" class="space-y-6 hidden">
       <!-- DESPLEGABLES DE ASESORES DEL COMITÉ IV -->
       <div class="space-y-3">
         <div class="flex items-center justify-between text-xs font-mono text-slate-500 px-1">
@@ -2155,7 +2169,10 @@
           </div>
         </div>
       </details>
+      </div>
 
+      <!-- VISTA 2: BENCHMARKING DE COMPETENCIA (SOLO Y LIMPIO) -->
+      <div id="comercialScope_benchmarking" class="space-y-6 hidden">
       <!-- DESPLEGABLE DE BENCHMARKING DE COMPETENCIA & MOATS -->
       <details id="comercialBenchmarking" class="group swiss-card rounded-2xl overflow-hidden border-t-4 border-t-emerald-700" open>
         <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between gap-4 select-none">
@@ -2295,6 +2312,7 @@
           </div>
         </div>
       </details>
+      </div>
     </section>
 
     <!-- ==================== PESTAÑA 07: RADIOGRAFÍA EMPRESARIAL (DRIVE OFICIAL) ==================== -->
@@ -4086,14 +4104,39 @@ flowchart TD
       return SLUG_TO_TAB[candidate] || null;
     }
 
+    function filterComercialScope(scope) {
+      const blocks = {
+        productos: document.getElementById('comercialScope_productos'),
+        benchmarking: document.getElementById('comercialScope_benchmarking'),
+        pipeline: document.getElementById('comercialScope_pipeline')
+      };
+      Object.keys(blocks).forEach(k => {
+        if (!blocks[k]) return;
+        if (k === scope) blocks[k].classList.remove('hidden');
+        else blocks[k].classList.add('hidden');
+      });
+      ['productos', 'benchmarking', 'pipeline'].forEach(btnKey => {
+        const btn = document.getElementById(`comercialFilter_${btnKey}`);
+        if (!btn) return;
+        if (btnKey === scope) {
+          btn.className = 'px-3 py-1 rounded-md bg-white text-slate-900 font-bold border border-slate-200 shadow-sm transition-all';
+        } else {
+          btn.className = 'px-3 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all';
+        }
+      });
+    }
+
     function handleSectionAnchorFromHash() {
       const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
       if (rawHash === 'benchmarking' || rawHash === 'comparativa') {
+        filterComercialScope('benchmarking');
         const bm = document.getElementById('comercialBenchmarking');
         if (bm) {
           bm.open = true;
           setTimeout(() => bm.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
         }
+      } else if (rawHash === 'comercial') {
+        filterComercialScope('productos');
       }
     }
 
